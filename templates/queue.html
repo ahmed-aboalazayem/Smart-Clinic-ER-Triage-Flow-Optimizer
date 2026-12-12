@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="critical-alert"></div>
+<p class="text-secondary small">Sorted by urgency, then arrival time. Only the most urgent waiting level
+  can be called in. Waiting times are <strong>simulated</strong> and not clinically validated.</p>
+
+{% for key, heading in [('waiting', 'Waiting'), ('treating', 'Being treated'), ('completed', 'Completed')] %}
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h5">{{ heading }} <span class="badge text-bg-light" id="count-{{ key }}"></span></h2>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Patient</th><th>Symptoms</th><th>Priority</th><th>Arrived</th>
+        <th>Est. wait</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="table-{{ key }}"></tbody>
+    </table>
+  </div>
+</div></div>
+{% endfor %}
+
+<div class="modal fade" id="details-modal" tabindex="-1" aria-labelledby="details-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="details-title"></h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body" id="details-body"></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="assign-modal" tabindex="-1" aria-labelledby="assign-title" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="assign-title">Assign a doctor</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">
+      <p id="assign-patient"></p>
+      <label class="form-label" for="assign-doctor">Available doctors</label>
+      <select class="form-select" id="assign-doctor"></select>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button type="button" class="btn btn-primary" id="assign-confirm">Start treatment</button></div>
+  </div></div>
+</div>
+{% endblock %}

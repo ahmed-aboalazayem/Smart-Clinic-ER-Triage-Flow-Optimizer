@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} - Smart Clinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ page }}">
+  <div class="layout">
+    <nav class="sidebar" aria-label="Main">
+      <div class="brand">✚ Smart Clinic<small>ER Triage Flow Optimizer</small></div>
+      {% for key, endpoint, text in [('dashboard', 'dashboard', 'Dashboard'),
+                                      ('register', 'register', 'Register patient'),
+                                      ('queue', 'queue', 'Waiting queue'),
+                                      ('doctors', 'doctors_page', 'Doctors')] %}
+      <a href="{{ url_for(endpoint) }}" class="{{ 'active' if page == key }}">{{ text }}</a>
+      {% endfor %}
+    </nav>
+
+    <main class="content">
+      <div class="alert alert-warning py-2 small" role="note">
+        <strong>Educational prototype.</strong> Not a medical device. It must never be used to make
+        real medical decisions. All names are fictional; do not enter real patient information.
+      </div>
+      <h1 class="h3 mb-3">{{ title }}</h1>
+      <div id="message" role="status" aria-live="polite"></div>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+  {% block scripts %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

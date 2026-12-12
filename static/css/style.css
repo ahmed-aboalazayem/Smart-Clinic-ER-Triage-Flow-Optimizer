@@ -1,0 +1,33 @@
+:root { --blue: #1565c0; --gray: #f3f6f9; }
+body { background: #fff; color: #1f2a37; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 230px; flex-shrink: 0; background: var(--gray); border-right: 1px solid #dde4ec; padding: 1rem; }
+.brand { font-weight: 700; color: var(--blue); font-size: 1.2rem; margin-bottom: 1.5rem; }
+.brand small { display: block; color: #5b6775; font-size: .75rem; font-weight: 400; }
+.sidebar a { display: block; padding: .55rem .75rem; border-radius: .5rem; color: #1f2a37; text-decoration: none; margin-bottom: .25rem; }
+.sidebar a:hover { background: #e3ebf5; }
+.sidebar a.active { background: var(--blue); color: #fff; }
+.content { flex: 1; min-width: 0; padding: 1.5rem; }
+.card { border-color: #dde4ec; }
+.stat { border-top: 4px solid var(--blue); }
+.stat-critical { border-top-color: #c62828; }
+.stat-label { color: #5b6775; font-size: .85rem; }
+.stat-value { font-size: 1.9rem; font-weight: 700; }
+.chart-box { position: relative; height: 280px; }
+th { font-size: .8rem; color: #5b6775; }
+.symptoms { max-width: 260px; }
+
+/* Priority badges: colour plus text, so colour is never the only signal. */
+.priority { display: inline-block; padding: .25rem .6rem; border-radius: 1rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.priority-red { background: #c62828; color: #fff; }
+.priority-orange { background: #ff9800; color: #1f1400; }
+.priority-yellow { background: #ffe14d; color: #1f1a00; }
+.priority-green { background: #2e7d32; color: #fff; }
+.priority-blue { background: #1565c0; color: #fff; }
+
+@media (max-width: 800px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; display: flex; flex-wrap: wrap; gap: .25rem; border-right: 0; border-bottom: 1px solid #dde4ec; }
+  .brand { width: 100%; margin-bottom: .5rem; }
+  .content { padding: 1rem; }
+}

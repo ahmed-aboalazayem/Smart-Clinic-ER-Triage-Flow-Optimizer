@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-8">
+    <form id="register-form" class="card"><div class="card-body row g-3">
+      <div class="col-md-6"><label class="form-label" for="name">Patient name</label>
+        <input class="form-control" id="name" name="name" maxlength="80" required></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="age">Age (years)</label>
+        <input class="form-control" id="age" name="age" type="number" min="0" max="120" required></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="gender">Gender</label>
+        <select class="form-select" id="gender" name="gender" required>
+          <option value="">Choose…</option><option>Female</option><option>Male</option>
+        </select></div>
+      <div class="col-12"><label class="form-label" for="symptoms">Main symptoms</label>
+        <textarea class="form-control" id="symptoms" name="symptoms" rows="3" maxlength="500" required
+                  placeholder="e.g. chest pain and shortness of breath"></textarea>
+        <div class="form-text">The demo rules read English keywords only.</div></div>
+      <div class="col-12"><label class="form-label" for="pain_level">Pain level:
+          <strong id="pain-value">3</strong> / 10</label>
+        <input class="form-range" id="pain_level" name="pain_level" type="range" min="1" max="10" value="3"></div>
+      <div class="col-md-4"><label class="form-label" for="temperature">Body temperature (°C)</label>
+        <input class="form-control" id="temperature" name="temperature" type="number" min="25" max="45" step="0.1" required></div>
+      <div class="col-md-4"><label class="form-label" for="heart_rate">Heart rate (bpm)</label>
+        <input class="form-control" id="heart_rate" name="heart_rate" type="number" min="20" max="300" required></div>
+      <div class="col-md-4"><label class="form-label" for="spo2">SpO2 (%)</label>
+        <input class="form-control" id="spo2" name="spo2" type="number" min="40" max="100" required></div>
+      <div class="col-md-6"><label class="form-label" for="arrival">Arrival time (automatic)</label>
+        <input class="form-control" id="arrival" readonly></div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Register and run triage</button></div>
+    </div></form>
+  </div>
+  <div class="col-xl-4">
+    <div class="card" id="result" tabindex="-1"><div class="card-body text-secondary">
+      The suggested priority will appear here after registration.
+    </div></div>
+  </div>
+</div>
+{% endblock %}

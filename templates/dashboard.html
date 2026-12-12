@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="critical-alert"></div>
+<div class="row g-3 mb-3">
+  {% for key, text in [('total', 'Total registered'), ('waiting', 'Waiting now'),
+                       ('critical', 'Critical cases (active)'), ('treating', 'Being treated'),
+                       ('average_wait', 'Avg. estimated wait*')] %}
+  <div class="col-6 col-md-4 col-xl">
+    <div class="card stat {{ 'stat-critical' if key == 'critical' }} h-100">
+      <div class="card-body"><div class="stat-label">{{ text }}</div>
+        <div class="stat-value" id="stat-{{ key }}">–</div></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5">Patients by priority level</h2>
+      <p class="text-secondary small">Waiting and in treatment</p>
+      <div class="chart-box"><canvas id="priority-chart" role="img"
+           aria-label="Bar chart of current patients by priority"></canvas></div>
+    </div></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5">Next in line</h2>
+      <ul class="list-group list-group-flush" id="next-list"></ul>
+      <a href="{{ url_for('queue') }}" class="btn btn-outline-primary btn-sm mt-3">Open full queue</a>
+    </div></div>
+  </div>
+</div>
+<p class="text-secondary small mt-3">*Waiting times are simulated and not clinically validated.</p>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+{% endblock %}
